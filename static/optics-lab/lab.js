@@ -33,7 +33,7 @@ if(selected){T.seidel=T[selected.title];T.desc=T[selected.description];T.basic=T
 root.querySelectorAll('[data-t]').forEach(el=>el.textContent=T[el.dataset.t]);
 $('.lab-back').href=href();
 document.title=(selected?T.seidel+' | ':'')+T.lab+' | Kebin Contreras';
-for(const e of entries){const a=document.createElement('article');a.className='lab-card';a.innerHTML='<p class="lab-kicker">'+T[e.level]+'</p><h2>'+T[e.title]+'</h2><p>'+T[e.description]+'</p><a href="'+href(e.id)+'">'+T[e.button]+' →</a>';$('#cards').append(a)}
+for(const e of entries){const a=document.createElement('article');a.className='lab-card';a.innerHTML='<p class="lab-kicker">'+T[e.level]+'</p><h2>'+T[e.title]+'</h2><a href="'+href(e.id)+'">'+T[e.button]+' →</a>';$('#cards').append(a)}
 function start(){
  const bounds={R1:[1,500,.01],R2:[1,500,.01],t:[.1,40,.01],edge:[.1,25,.1],a:[.1,25,.1],n1:[1,2.5,.00001],ng:[1,2.5,.00001],n3:[1,2.5,.00001],s:[1,10000,1],field:[-.2,.2,.001],rays:[3,41,1],nm:[400,700,1]};
  if(aspheric)Object.assign(bounds,{k1:[-10,10,.01],k2:[-10,10,.01]});
