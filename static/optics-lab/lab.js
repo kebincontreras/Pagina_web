@@ -7,8 +7,8 @@ fr:{lab:'Laboratoire virtuel d’optique',collection:'Catalogue de simulateurs',
 const root=document.querySelector('.optics-lab'),$=x=>root.querySelector(x),param=new URLSearchParams(location.search);
 const lang=Object.hasOwn(D,root.dataset.lang)?root.dataset.lang:'en',T=D[lang];
 const entries=[
- {id:'seidel-basic',title:'spherical',description:'sphereDesc',level:'basic',button:'openSphere'},
- {id:'seidel-aspheric',title:'aspheric',description:'asphereDesc',level:'conic',button:'openAsphere'}
+ {id:'seidel-basic',title:'spherical',description:'sphereDesc',level:'basic'},
+ {id:'seidel-aspheric',title:'aspheric',description:'asphereDesc',level:'conic'}
 ];
 const formats={
  en:{spherical:'Spherical Seidel',aspheric:'Seidel with aspheric surfaces',sphereDesc:'Trace rays through a lens with spherical or flat surfaces and compare its five Seidel aberrations and point spread functions.',asphereDesc:'Change the conic constant of each curved surface and see the effect on rays, Seidel coefficients and the paraxial point spread functions.',conic:'Conic surfaces',openSphere:'Open spherical simulator',openAsphere:'Open aspheric simulator',k1:'Conic constant K₁',k2:'Conic constant K₂',conicHint:'K = 0: sphere. K = −1: paraboloid. Choose a curved surface to edit its K.',conicDomain:'The conic is not defined across the full lens radius. Reduce the lens radius or adjust R or K.',conicNote:'The conic changes the exact ray trace; the PSFs use primary (third-order) Seidel aberrations only.'},
@@ -33,7 +33,13 @@ if(selected){T.seidel=T[selected.title];T.desc=T[selected.description];T.basic=T
 root.querySelectorAll('[data-t]').forEach(el=>el.textContent=T[el.dataset.t]);
 $('.lab-back').href=href();
 document.title=(selected?T.seidel+' | ':'')+T.lab+' | Kebin Contreras';
-for(const e of entries){const a=document.createElement('article');a.className='lab-card';a.innerHTML='<p class="lab-kicker">'+T[e.level]+'</p><h2>'+T[e.title]+'</h2><a href="'+href(e.id)+'">'+T[e.button]+' →</a>';$('#cards').append(a)}
+for(const e of entries){
+ const link=document.createElement('a');
+ link.className='lab-launch';
+ link.href=href(e.id);
+ link.textContent=T[e.title];
+ $('#cards').append(link);
+}
 function start(){
  const bounds={R1:[1,500,.01],R2:[1,500,.01],t:[.1,40,.01],edge:[.1,25,.1],a:[.1,25,.1],n1:[1,2.5,.00001],ng:[1,2.5,.00001],n3:[1,2.5,.00001],s:[1,10000,1],field:[-.2,.2,.001],rays:[3,41,1],nm:[400,700,1]};
  if(aspheric)Object.assign(bounds,{k1:[-10,10,.01],k2:[-10,10,.01]});
